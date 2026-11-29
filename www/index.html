@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#151820">
+<title>Memento</title>
+<style>
+:root{--bg:#151820;--side:#1b1f2a;--card:#222735;--text:#e6e9f0;--muted:#9aa3b2;--line:#2c3243;--accent:#6c8cff;--red:#ed4245;--green:#3ba55c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 0}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--side);border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0;flex:1}
+.pill{font-size:12px;color:var(--muted)}
+.pill.on{color:var(--green)}
+main{flex:1;overflow:auto;padding:14px 14px 96px}
+nav{display:flex;background:var(--side);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--muted);padding:10px 0 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px;line-height:1}
+nav button.on{color:var(--accent)}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 2px 8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.row.done .ttitle{text-decoration:line-through;color:var(--muted)}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);background:none;color:var(--bg);flex:none;font-weight:700}
+.check.on{background:var(--accent);border-color:var(--accent)}
+.cbadge{font-size:24px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.tmain{flex:1;min-width:0}
+.ttitle{overflow-wrap:anywhere}
+.tmeta{font-size:12px;color:var(--muted)}
+.star{color:#f5c542;margin-right:6px}
+.empty{color:var(--muted);text-align:center;padding:28px 10px}
+.fab{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:30px;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+input,textarea,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 14px;font:inherit;font-weight:600}
+button.btn.sec{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;z-index:20}
+.sheet{width:100%;background:var(--side);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:85%;overflow:auto}
+.sheet h3{margin:0 0 12px;font-size:17px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.login{max-width:420px;margin:0 auto;padding:24px 18px}
+.err{color:var(--red);min-height:20px;font-size:14px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.pre{white-space:pre-wrap;color:var(--muted);font-size:14px;overflow:hidden}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + env(safe-area-inset-bottom));background:#000c;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:30}
+.quickbar{display:flex;gap:8px;margin-bottom:12px}
+.quickbar input{flex:1}
+.quickbar .btn{width:48px;padding:0;font-size:24px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.back{background:none;border:0;color:var(--accent);font:inherit;padding:4px 0 10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

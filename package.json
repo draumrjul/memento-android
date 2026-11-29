@@ -1,0 +1,14 @@
+{
+  "name": "memento-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Memento no Android (app de verdade, feito com Capacitor)",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@supabase/supabase-js": "2.45.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

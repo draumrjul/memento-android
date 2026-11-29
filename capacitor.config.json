@@ -1,0 +1,6 @@
+{
+  "appId": "com.memento.mobile",
+  "appName": "Memento",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
