@@ -2,7 +2,8 @@
 <resources>
     <string name="widget_label">Anotar</string>
     <string name="widget_desc">Botão para anotar uma ideia rapidamente</string>
-    <string name="tile_label">Anotar ideia</string>
+    <string name="tile_label">Foco rápido</string>
+    <string name="tile_wake_label">Acordar</string>
     <string name="shortcut_short">Nova ideia</string>
     <string name="shortcut_long">Anotar uma ideia</string>
 </resources>
