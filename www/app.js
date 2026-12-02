@@ -67,7 +67,18 @@ function fmtDay(k) {
   return `${DAYS[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
 }
 const isNative = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
-const Native = isNative ? Capacitor.registerPlugin('Memento') : null;
+// Ponte com a parte Android. Tenta as formas conhecidas do Capacitor, da mais nova para a mais basica.
+function getNative() {
+  if (!isNative) return null;
+  const C = window.Capacitor;
+  try { if (typeof C.registerPlugin === 'function') return C.registerPlugin('Memento'); } catch { /* tenta outro jeito */ }
+  if (C.Plugins && C.Plugins.Memento) return C.Plugins.Memento;
+  if (typeof C.nativePromise === 'function') {
+    return new Proxy({}, { get: (_, name) => (opts) => C.nativePromise('Memento', String(name), opts || {}) });
+  }
+  return null;
+}
+const Native = getNative();
 
 let sb = null, snap = null, snapAt = '', pending = [], live = false, tab = 'today', sheet = null, dirty = false, shell = null, email = '';
 let wakeInfo = { awake: false };
